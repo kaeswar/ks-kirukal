@@ -1,0 +1,154 @@
+<Window x:Class="MyScreenWriter.ToolbarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="K's Kirukal"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
+        SizeToContent="WidthAndHeight" Topmost="True" ShowActivated="False">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Hover" Color="#3A3F4B"/>
+        <SolidColorBrush x:Key="Selected" Color="#2F6FED"/>
+
+        <Style x:Key="ToolButton" TargetType="ButtonBase">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="1"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ButtonBase">
+                        <Border x:Name="Face" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Face" Property="Background" Value="{StaticResource Hover}"/>
+                            </Trigger>
+                            <Trigger Property="ToggleButton.IsChecked" Value="True">
+                                <Setter TargetName="Face" Property="Background" Value="{StaticResource Selected}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.35"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ColorButton" TargetType="RadioButton">
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="GroupName" Value="Color"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid Background="Transparent">
+                            <Ellipse x:Name="Ring" Width="22" Height="22" StrokeThickness="2"/>
+                            <Ellipse Width="15" Height="15" Fill="{TemplateBinding Background}" Stroke="#80FFFFFF"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Ring" Property="Stroke" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ShapeIcon" TargetType="Path">
+            <Setter Property="Stroke" Value="White"/>
+            <Setter Property="StrokeThickness" Value="1.6"/>
+        </Style>
+
+        <Style x:Key="Divider" TargetType="Border">
+            <Setter Property="Width" Value="1"/>
+            <Setter Property="Margin" Value="5,6"/>
+            <Setter Property="Background" Value="#4A5060"/>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="#F0202430" BorderBrush="#4A5060" BorderThickness="1" CornerRadius="10" Padding="4">
+        <StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Border Background="Transparent" Cursor="SizeAll" Width="20" ToolTip="K's Kirukal - drag to move" MouseLeftButtonDown="DragToolbar">
+                <TextBlock Text="&#x22EE;&#x22EE;" Foreground="#9AA3B5" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+            <ToggleButton x:Name="MouseMode" Style="{StaticResource ToolButton}" Content="&#xE962;" Click="UseMouse"
+                          ToolTip="Use the mouse on the chart (Esc or Ctrl+Alt+D)"/>
+            <Border Style="{StaticResource Divider}"/>
+
+            <StackPanel x:Name="Tools" Orientation="Horizontal" ButtonBase.Click="SelectTool">
+                <RadioButton x:Name="Pen" Style="{StaticResource ToolButton}" Content="&#xE70F;" ToolTip="Pen"/>
+                <RadioButton x:Name="Highlighter" Style="{StaticResource ToolButton}" Content="&#xE7E6;" ToolTip="Highlighter"/>
+                <RadioButton x:Name="Line" Style="{StaticResource ToolButton}" ToolTip="Straight line">
+                    <Path Style="{StaticResource ShapeIcon}" Data="M0,14 L14,0"/>
+                </RadioButton>
+                <RadioButton x:Name="Arrow" Style="{StaticResource ToolButton}" ToolTip="Arrow">
+                    <Path Style="{StaticResource ShapeIcon}" Data="M0,14 L14,0 M6,0 L14,0 L14,8"/>
+                </RadioButton>
+                <RadioButton x:Name="Box" Style="{StaticResource ToolButton}" ToolTip="Rectangle">
+                    <Path Style="{StaticResource ShapeIcon}" Data="M0,0 L16,0 L16,11 L0,11 Z"/>
+                </RadioButton>
+                <RadioButton x:Name="TextButton" Style="{StaticResource ToolButton}" Content="&#xE8D2;" ToolTip="Text"/>
+                <RadioButton x:Name="Eraser" Style="{StaticResource ToolButton}" Content="&#xE75C;" ToolTip="Eraser (removes whole strokes)"/>
+            </StackPanel>
+            <Border Style="{StaticResource Divider}"/>
+
+            <StackPanel Orientation="Horizontal" ButtonBase.Click="SelectColor">
+                <RadioButton Style="{StaticResource ColorButton}" Background="#FF3B30" ToolTip="Red" IsChecked="True"/>
+                <RadioButton Style="{StaticResource ColorButton}" Background="#22C55E" ToolTip="Green"/>
+                <RadioButton Style="{StaticResource ColorButton}" Background="#2F80FF" ToolTip="Blue"/>
+                <RadioButton Style="{StaticResource ColorButton}" Background="#FFD60A" ToolTip="Yellow"/>
+                <RadioButton Style="{StaticResource ColorButton}" Background="White" ToolTip="White"/>
+                <RadioButton Style="{StaticResource ColorButton}" Background="Black" ToolTip="Black"/>
+            </StackPanel>
+            <Border Style="{StaticResource Divider}"/>
+
+            <StackPanel Orientation="Horizontal" ButtonBase.Click="SelectThickness">
+                <RadioButton Style="{StaticResource ToolButton}" Tag="2" ToolTip="Thin">
+                    <Ellipse Width="4" Height="4" Fill="White"/>
+                </RadioButton>
+                <RadioButton Style="{StaticResource ToolButton}" Tag="4" ToolTip="Medium" IsChecked="True">
+                    <Ellipse Width="8" Height="8" Fill="White"/>
+                </RadioButton>
+                <RadioButton Style="{StaticResource ToolButton}" Tag="8" ToolTip="Thick">
+                    <Ellipse Width="13" Height="13" Fill="White"/>
+                </RadioButton>
+            </StackPanel>
+            <Border Style="{StaticResource Divider}"/>
+
+            <Button Style="{StaticResource ToolButton}" Content="&#xE7A7;" ToolTip="Undo (Ctrl+Z)" Click="Undo"/>
+            <Button Style="{StaticResource ToolButton}" Content="&#xE7A6;" ToolTip="Redo (Ctrl+Y)" Click="Redo"/>
+            <Button Style="{StaticResource ToolButton}" Content="&#xE74D;" ToolTip="Clear all (Ctrl+Alt+C)" Click="ClearAll"/>
+            <Border Style="{StaticResource Divider}"/>
+
+            <Button Style="{StaticResource ToolButton}" ToolTip="Board: white, black, off" Click="ShowNextBoard">
+                <Border x:Name="BoardIcon" Width="17" Height="13" BorderBrush="White" BorderThickness="1.6" CornerRadius="2"/>
+            </Button>
+            <Button x:Name="NextMonitor" Style="{StaticResource ToolButton}" Content="&#xE7F4;" ToolTip="Move to the other monitor" Click="MoveToNextMonitor"/>
+            <Button x:Name="HideButton" Style="{StaticResource ToolButton}" Content="&#xED1A;" ToolTip="Hide everything (Ctrl+Alt+H brings it back)" Click="HideAll"/>
+            <Button x:Name="DonateButton" Style="{StaticResource ToolButton}" Content="&#xEB52;" Foreground="#FF6B8A" ToolTip="Support K's Kirukal" Click="ShowDonation"/>
+            <Button Style="{StaticResource ToolButton}" Content="&#xE8BB;" ToolTip="Exit" Click="Exit"/>
+        </StackPanel>
+
+        <StackPanel x:Name="TextOptions" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,2" Visibility="Collapsed">
+            <TextBlock Text="Font" Foreground="White" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox x:Name="FontPicker" Width="190" SelectionChanged="SelectTextStyle"
+                      VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+                <ComboBox.ItemsPanel>
+                    <ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate>
+                </ComboBox.ItemsPanel>
+            </ComboBox>
+            <TextBlock Text="Size" Foreground="White" VerticalAlignment="Center" Margin="14,0,6,0"/>
+            <ComboBox x:Name="SizePicker" Width="64" SelectionChanged="SelectTextStyle"/>
+        </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

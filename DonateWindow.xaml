@@ -1,0 +1,17 @@
+<Window x:Class="MyScreenWriter.DonateWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Support K's Kirukal"
+        ResizeMode="NoResize" SizeToContent="WidthAndHeight" Topmost="True" ShowInTaskbar="False" Background="White">
+    <StackPanel Margin="28,20" Width="300">
+        <TextBlock Text="K's Kirukal is free to use." FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+        <TextBlock Text="If you find it useful, you can support it with any amount through UPI."
+                   Margin="0,6,0,12" TextWrapping="Wrap" TextAlignment="Center" Foreground="#4A5060"/>
+        <Image x:Name="QrCode" Width="240" Height="240" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+        <TextBlock x:Name="PayeeName" Margin="0,8,0,8" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+        <DockPanel>
+            <Button x:Name="CopyButton" DockPanel.Dock="Right" Content="Copy" Width="70" Margin="8,0,0,0" Click="CopyUpiId"/>
+            <TextBox x:Name="UpiId" IsReadOnly="True" Padding="6,5" FontSize="14" TextAlignment="Center"/>
+        </DockPanel>
+    </StackPanel>
+</Window>
