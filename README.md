@@ -1,8 +1,12 @@
 # <img src="docs/icon.png" alt="" width="48" align="top"> K's Kirukal
 
-Draw, highlight and write on top of anything on your Windows screen. Handy for explaining stock charts, teaching, presenting and recording videos.
+**Draw on one monitor. Keep working on the others.**
 
-Your screen stays live underneath, so you can draw, switch back to the mouse, scroll your chart, and carry on.
+I record stock analysis on one monitor and run OBS on another. The free drawing tools I tried covered every monitor at once, so even a quick click in OBS meant leaving drawing mode and coming back. So I made my own.
+
+K's Kirukal draws on **one monitor at a time**, and you choose which. Your other monitors keep working normally while you draw. To draw on a different one, click the monitor button on the toolbar.
+
+Use it to draw, highlight and write on top of anything on your Windows screen: explaining charts, teaching, presenting or recording videos. It works just as well with a single monitor. Your screen stays live underneath, so you can switch back to the mouse, scroll your chart, and carry on drawing.
 
 ![Drawing on a chart](docs/chart.png)
 
