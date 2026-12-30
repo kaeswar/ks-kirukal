@@ -1,4 +1,4 @@
-# K's Kirukal
+# <img src="docs/icon.png" alt="" width="48" align="top"> K's Kirukal
 
 Draw, highlight and write on top of anything on your Windows screen. Handy for explaining stock charts, teaching, presenting and recording videos.
 

@@ -2,12 +2,14 @@
   <PropertyGroup>
     <AssemblyName>KsKirukal</AssemblyName>
     <RootNamespace>MyScreenWriter</RootNamespace>
+    <Version>1.0.1</Version>
     <Product>K's Kirukal</Product>
     <AssemblyTitle>K's Kirukal</AssemblyTitle>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
+    <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
