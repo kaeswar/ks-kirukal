@@ -91,3 +91,9 @@ dotnet publish -c Release -o publish
 ```
 
 The app is written in C# with WPF. It uses [QRCoder](https://github.com/Shane32/QRCoder) for the QR code; see [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+## License
+
+Copyright (C) 2026 Venkateswaran Ponnusamy
+
+K's Kirukal is licensed under the [GNU General Public License v3.0](LICENSE). You may use, change and share it. If you distribute a changed version, you must share its source code under the same license. It comes with no warranty.
