@@ -2,6 +2,10 @@
 
 **Draw on one monitor. Keep working on the others.**
 
+[![Watch the 72-second video: how to use K's Kirukal](docs/video.jpg)](https://www.youtube.com/watch?v=eLVPmr0T8SY)
+
+▶ **[Watch how it works](https://www.youtube.com/watch?v=eLVPmr0T8SY)** (72 seconds)
+
 I record stock analysis on one monitor and run OBS on another. The free drawing tools I tried covered every monitor at once, so even a quick click in OBS meant leaving drawing mode and coming back. So I made my own.
 
 K's Kirukal draws on **one monitor at a time**, and you choose which. Your other monitors keep working normally while you draw. To draw on a different one, click the monitor button on the toolbar.
